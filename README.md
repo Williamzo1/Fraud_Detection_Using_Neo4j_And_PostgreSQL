@@ -27,7 +27,7 @@ docker compose version
 
 Chỉ tiếp tục khi Docker trả kết quả thành công và `docker version` hiện cả Client và Server. Nếu lệnh hết 15 giây mà chưa phản hồi, xem bước 6 trước khi import. Tạo virtual environment trong WSL; không dùng lại virtual environment tạo trên Windows. Docker Compose và các chương trình Python đều đọc `.env` trong thư mục repo; biến đã export trong terminal được ưu tiên. Bước `set -a`, `source .env`, `set +a` còn giúp các lệnh Bash sử dụng chung các biến này. Cài lại `pip install -r requirements.txt` khi cập nhật code để có thư viện `python-dotenv`.
 
-DB_CPUS và DB_MEMORY áp dụng cho **mỗi** service. Mặc định 4 CPU và 4 GiB. PG_PORT, BOLT_PORT, HTTP_PORT có thể export nếu cổng mặc định đang dùng. Khi đổi ngân sách RAM, điều chỉnh cả heap/page cache và bộ nhớ offline importer cho phù hợp. Các lệnh runner đọc biến môi trường đã export.
+DB_CPUS và DB_MEMORY áp dụng cho **mỗi** service. Mặc định 1 CPU và 4 GiB. PG_PORT, BOLT_PORT, HTTP_PORT có thể export nếu cổng mặc định đang dùng. Khi đổi ngân sách RAM, điều chỉnh cả heap/page cache và bộ nhớ offline importer cho phù hợp. Các lệnh runner đọc biến môi trường đã export.
 
 ## 2. Chuẩn bị dữ liệu HI-Small và tạo CSV
 
@@ -225,3 +225,64 @@ python -m unittest discover -s tests -v
 ```
 
 `tests/test_queries.py` kiểm tra biên thời gian, ngưỡng tiền, seed, khóa bigint, cạnh song song, vòng lặp, chu trình hai chiều và 30 đồ thị ngẫu nhiên với bộ tìm đường độc lập. Có thể chạy lại chính các contract này trên PostgreSQL và Neo4j bằng các biến `QUERY_TEST_POSTGRES_DSN`, `QUERY_TEST_NEO4J_URI`, `QUERY_TEST_NEO4J_PASSWORD` (và user/database tùy chọn). PostgreSQL dùng bảng TEMP; Neo4j dùng nhãn/type riêng và rollback dữ liệu sau mỗi test. Chạy kiểm thử tích hợp khi hai hệ đều sẵn sàng và không có benchmark đang đo.
+
+## 8. Chạy riêng Q1, Q2, Q3 trên Neo4j bằng PowerShell
+
+Ba file `Q1.ps1`, `Q2.ps1`, `Q3.ps1` chạy được bằng Windows PowerShell 5.1 trở lên, dùng `cypher-shell` có sẵn trong container Neo4j. Cần Docker Desktop và container `aml-neo4j-demo-neo4j-1` đang chạy. Thông tin đăng nhập được lấy từ `NEO4J_AUTH` bên trong container. Các script đọc truy vấn từ `queries/Q1.cypher`, `queries/Q2.cypher`, `queries/Q3.cypher` và tham số từ `cases.json`.
+
+Mở PowerShell tại thư mục dự án và chạy từng lệnh sau, đợi lệnh trước hoàn tất:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q1.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q2.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3.ps1
+```
+
+| Script | Case mặc định | Tham số trong `cases.json` | File kết quả |
+| --- | --- | --- | --- |
+| `Q1.ps1` | `filter` | US Dollar, amount_paid > 1000, ngày 01/09/2022 từ 00:00 đến trước 01:00 | `results/neo4j-powershell/Q1-time.txt` |
+| `Q2.ps1` | `trace-3` | seed `["3208", "8000F4580"]`, k = 3, từ 01/09/2022 00:00 đến trước 02/09/2022 00:00 | `results/neo4j-powershell/Q2-time.txt` |
+| `Q3.ps1` | `cycles-6h` | từ 01/09/2022 00:00 đến trước 06:00 | `results/neo4j-powershell/Q3-time.txt` |
+
+Mỗi script chạy truy vấn đúng **một lần**, với **0 lượt warm-up**. Script đọc hết kết quả và lấy hai số thời gian do Neo4j báo qua `cypher-shell`: `Result_available_after_ms` và `Result_consumed_after_ms`. Trường **`Query_time_ms`** trong file `.txt` là tổng hai số này, đơn vị millisecond; không bao gồm khởi động Docker/CLI, thiết lập tham số hoặc tra khóa seed của Q2. Đây là số đo một lượt theo thống kê Neo4j, có phạm vi khác với latency end-to-end của `runner.py`.
+
+File kết quả còn ghi case, tham số, số dòng trả về, thời điểm chạy và `Status: success` hoặc `Status: error`. Mỗi lần chạy ghi đè file kết quả tương ứng; nếu thất bại, script báo lỗi và ghi trạng thái lỗi thay cho số đo cũ. Case Q3 có thể trả 0 dòng và vẫn có thời gian thực thi hợp lệ.
+
+Có thể chọn case khác cùng loại truy vấn, đổi tên container hoặc đổi đường dẫn đầu ra:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q2.ps1 -CaseId trace-6
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3.ps1 -CaseId cycles-12h -OutputPath .\results\Q3-12h-time.txt
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q1.ps1 -ContainerName ten-container-neo4j
+```
+
+## 9. Chạy riêng Q1, Q2, Q3 trên PostgreSQL bằng PowerShell
+
+Ba file `Q1-postgres.ps1`, `Q2-postgres.ps1`, `Q3-postgres.ps1` dùng `psql` có sẵn trong container `aml-postgres-demo-postgres-1`. Cần Windows PowerShell 5.1 trở lên, Docker Desktop và container PostgreSQL đang chạy. Script kết nối qua Unix socket bên trong container, bằng user `aml`, database `aml`.
+
+Tại thư mục dự án, chạy từng lệnh và đợi lệnh trước hoàn tất:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q1-postgres.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q2-postgres.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3-postgres.ps1
+```
+
+Các script đọc truy vấn SQL hiện có trong `queries/` và dùng cùng case mặc định với ba script Neo4j:
+
+| Script | Case mặc định | File kết quả |
+| --- | --- | --- |
+| `Q1-postgres.ps1` | `filter` | `results/postgres-powershell/Q1-time.txt` |
+| `Q2-postgres.ps1` | `trace-3` | `results/postgres-powershell/Q2-time.txt` |
+| `Q3-postgres.ps1` | `cycles-6h` | `results/postgres-powershell/Q3-time.txt` |
+
+Mỗi script chạy truy vấn đúng **một lần**, với **0 lượt warm-up**, trong transaction `READ ONLY`. Trường **`Query_time_ms`** lấy từ `psql \timing`, bao gồm thực thi SELECT và nhận toàn bộ kết quả trong phiên `psql` đã mở; không bao gồm khởi động Docker/CLI, thiết lập transaction hoặc tra khóa seed Q2. Kết quả truy vấn được nhận đầy đủ rồi chuyển phần in dữ liệu vào `/dev/null` bên trong container; số dòng được ghi từ biến `ROW_COUNT` của `psql`. File `.txt` lưu case, tham số, số dòng, thời gian và trạng thái. Mỗi lần chạy ghi đè file tương ứng; lỗi được ghi thành `Status: error` để tránh nhầm với số đo cũ.
+
+Đây là thời gian theo bộ đếm của `psql`; các file Neo4j dùng thống kê `cypher-shell`, còn `runner.py` đo latency end-to-end bằng driver. Các phạm vi đo này khác nhau khi so sánh số liệu.
+
+Có thể đổi case, container, file cases hoặc file đầu ra bằng các tham số giống script Neo4j, ví dụ:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q2-postgres.ps1 -CaseId trace-6
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3-postgres.ps1 -CaseId cycles-12h -OutputPath .\results\Q3-postgres-12h-time.txt
+```

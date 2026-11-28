@@ -1,0 +1,7 @@
+services:
+  postgres:
+    healthcheck:
+      disable: true
+  neo4j:
+    healthcheck:
+      disable: true
