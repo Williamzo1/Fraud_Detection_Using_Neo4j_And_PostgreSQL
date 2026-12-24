@@ -1,3 +1,4 @@
 psycopg[binary]==3.2.9
 neo4j==5.28.2
+neo4j-rust-ext==5.28.2.0
 python-dotenv==1.2.4

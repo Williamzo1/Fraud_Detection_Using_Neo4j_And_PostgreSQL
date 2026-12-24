@@ -7,6 +7,12 @@ ALTER TABLE transfers
     ADD FOREIGN KEY (dst_key) REFERENCES accounts(acc_key);
 -- Q2 expansion and Q3's second hop; INCLUDE also covers returned edge data.
 CREATE INDEX transfers_src_ts ON transfers (src_key, ts) INCLUDE (dst_key, txn_id);
+-- Q2 excludes self-transfers; this smaller covering index skips them entirely.
+CREATE INDEX transfers_reach_src_ts ON transfers (src_key, ts) INCLUDE (dst_key)
+    WHERE src_key <> dst_key;
+-- Q3 also returns transaction IDs, so its non-self second hop covers the payload.
+CREATE INDEX transfers_cycle_second ON transfers (src_key, ts) INCLUDE (dst_key, txn_id)
+    WHERE src_key <> dst_key;
 -- Q1: equality before range predicates, with txn_id available in the index.
 CREATE INDEX transfers_currency_ts_amt ON transfers (currency, ts, amount_paid) INCLUDE (txn_id);
 -- Q3: scan only canonical first edges in the requested time window.

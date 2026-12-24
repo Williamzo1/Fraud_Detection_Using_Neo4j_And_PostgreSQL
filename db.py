@@ -72,20 +72,26 @@ def service_info(system):
 
 
 class Database:
-    def __init__(self, system, timeout):
+    def __init__(self, system, timeout, neo4j_fetch_size=None):
         self.system = system
         self.timeout = timeout
         self.pg = self.driver = self.session = None
+        self.fetch_size = None
         if system == "postgres":
             self.pg = psycopg.connect(host="127.0.0.1", port=os.getenv("PG_PORT", "5432"),
                                       dbname="aml", user="aml", password=os.environ["POSTGRES_PASSWORD"],
                                       options=f"-c statement_timeout={int(timeout)}", autocommit=True,
                                       prepare_threshold=None)
         else:
+            self.fetch_size = (int(os.getenv("NEO4J_FETCH_SIZE", "50000"))
+                               if neo4j_fetch_size is None else int(neo4j_fetch_size))
+            if self.fetch_size < 1:
+                raise ValueError("Neo4j fetch size must be positive")
             port = os.getenv("BOLT_PORT", "7687")
             self.driver = GraphDatabase.driver(f"bolt://127.0.0.1:{port}",
                                                auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
-            self.session = self.driver.session(database="neo4j")
+            # Larger pulls reduce round trips for Q1 and broad Q2 result sets.
+            self.session = self.driver.session(database="neo4j", fetch_size=self.fetch_size)
             self.session.run("RETURN 1").consume()
 
     def rows(self, statement, params=None):

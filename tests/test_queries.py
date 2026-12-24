@@ -31,13 +31,14 @@ def eligible(edges):
 def simple_path_endpoints(edges, seed, k):
     adjacency = defaultdict(list)
     for row in eligible(edges):
-        adjacency[row["src_key"]].append(row["dst_key"])
+        adjacency[row["src_key"]].append(row)
     found = set()
 
     def visit(node, path):
         if len(path) - 1 == k:
             return
-        for destination in adjacency[node]:
+        for transfer in adjacency[node]:
+            destination = transfer["dst_key"]
             if destination not in path:
                 found.add(destination)
                 visit(destination, path + (destination,))
@@ -104,6 +105,14 @@ class QueryContract:
         self.load([edge(seed, seed + 1), edge(seed + 1, seed + 2), edge(seed + 2, seed)])
         self.assertEqual(self.query("Q2", seed=seed, k=6),
                          Counter({(seed + 1,): 1, (seed + 2,): 1}))
+
+    def test_q2_allows_transfers_in_any_time_order(self):
+        self.load([
+            edge(1, 2, "2022-09-01T00:30:00"),
+            edge(2, 3, "2022-09-01T00:20:00"),
+            edge(3, 4, T1),
+        ])
+        self.assertEqual(self.query("Q2", k=3), Counter({(2,): 1, (3,): 1}))
 
     def test_q3_parallel_transactions_both_directions_and_unordered_times(self):
         self.load([
@@ -206,12 +215,19 @@ class Neo4jQueryTests(QueryContract, unittest.TestCase):
     def replace_data(self, edges):
         self.transaction.run(f"MATCH (n:{self.label}) DETACH DELETE n").consume()
         nodes = sorted(set(range(1, 7)) | {row[key] for row in edges for key in ("src_key", "dst_key")})
-        self.transaction.run(f"UNWIND $nodes AS key CREATE (:{self.label} {{acc_key:key}})", nodes=nodes).consume()
+        created = self.transaction.run(
+            f"UNWIND $nodes AS key CREATE (n:{self.label} {{acc_key:key}}) "
+            "RETURN key,elementId(n) AS node_id", nodes=nodes)
+        node_ids = {row["key"]: row["node_id"] for row in created}
+        bound_edges = [dict(row, src_id=node_ids[row["src_key"]], dst_id=node_ids[row["dst_key"]])
+                       for row in edges]
+        # Locate fixture nodes directly even when the benchmark removed token
+        # lookup indexes. Repeated label scans otherwise traverse the full store.
         self.transaction.run(
-            f"UNWIND $edges AS row MATCH (a:{self.label} {{acc_key:row.src_key}}), "
-            f"(b:{self.label} {{acc_key:row.dst_key}}) "
+            "UNWIND $edges AS row MATCH (a) WHERE elementId(a)=row.src_id "
+            "MATCH (b) WHERE elementId(b)=row.dst_id "
             f"CREATE (a)-[:{self.relationship} {{txn_id:row.txn_id,ts:localdatetime(row.ts),"
-            "amount_paid:row.amount_paid,currency:row.currency}]->(b)", edges=edges).consume()
+            "amount_paid:row.amount_paid,currency:row.currency}]->(b)", edges=bound_edges).consume()
 
     def execute_query(self, query_id, params):
         statement = (ROOT / "queries" / f"{query_id}.cypher").read_text(encoding="utf-8")

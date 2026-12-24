@@ -48,14 +48,16 @@ def load_cases(file, manifest, out):
     return cases
 
 
-def compile_cases(db, cases):
+def compile_cases(db, cases, query_sources=None):
     prepared = {}
     seeds = {}
     for cid, c in cases.items():
         q = c["query_id"]
         params = {k: v for k, v in c.items() if k not in ("case_id", "query_id")}
         ext = "sql" if db.pg else "cypher"
-        statement = (ROOT / "queries" / f"{q}.{ext}").read_text(encoding="utf-8")
+        name = f"{q}.{ext}"
+        statement = (query_sources[name] if query_sources is not None else
+                     (ROOT / "queries" / name).read_text(encoding="utf-8"))
         if q == "Q1":
             params["threshold"] = float(params["threshold"])
         if db.pg:
@@ -241,7 +243,7 @@ def main():
     parser.add_argument("--cases", type=Path, default=ROOT/"cases.json")
     parser.add_argument("--timeout-ms", type=int, default=120000)
     parser.add_argument("--warmup", type=int, default=5)
-    parser.add_argument("--repetitions", type=int, default=30)
+    parser.add_argument("--repetitions", type=int, default=15)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     source, out = paths()

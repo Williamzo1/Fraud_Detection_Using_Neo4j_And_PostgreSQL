@@ -6,7 +6,7 @@ Read parameters from cases.json and save psql's query timing to a text file.
 [CmdletBinding()]
 param(
     [string]$ContainerName = 'aml-postgres-demo-postgres-1',
-    [string]$CaseId = 'filter',
+    [string]$CaseId = 'q1-1h',
     [string]$CasesPath = '',
     [string]$OutputPath = '',
     [ValidateRange(0, 100)][int]$WarmupRuns = 0,

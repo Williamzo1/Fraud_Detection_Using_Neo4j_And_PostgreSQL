@@ -124,11 +124,11 @@ python runner.py summarize
 
 Runner yêu cầu chỉ service đang đo chạy trong project Compose hiện tại và từ chối benchmark lần nữa cho cùng DBMS trong cùng experiment. `summarize` đọc các file kết quả, không cần database đang chạy.
 
-Các lệnh verify, benchmark và collect-plans phía trên cùng đặt timeout 900.000 ms mỗi truy vấn; mặc định runner khi không truyền tùy chọn vẫn là 120.000 ms. Giữ cùng timeout cho hai hệ khi benchmark. Mỗi case được chạy 5 warm-up và 30 lượt đo, nên thời gian toàn bộ thí nghiệm phụ thuộc độ khó của từng seed và cửa sổ thời gian. Không thay đổi case hoặc truy vấn trong experiment đã có `experiment.json`; tối ưu câu truy vấn cần một experiment mới.
+Các lệnh verify, benchmark và collect-plans phía trên cùng đặt timeout 900.000 ms mỗi truy vấn; mặc định runner khi không truyền tùy chọn vẫn là 120.000 ms. Giữ cùng timeout cho hai hệ khi benchmark. Mỗi case được chạy 5 warm-up và 15 lượt đo, nên thời gian toàn bộ thí nghiệm phụ thuộc độ khó của từng seed và cửa sổ thời gian. Không thay đổi case hoặc truy vấn trong experiment đã có `experiment.json`; tối ưu câu truy vấn cần một experiment mới.
 
-Mặc định mỗi case chạy 5 warm-up và 30 lượt đo. Để smoke test nhanh, thêm `--warmup 1 --repetitions 3` vào cả hai lệnh benchmark. Đặt `--seed 42 --timeout-ms 120000` để đổi hạt giống xáo trộn hoặc timeout phía DBMS. Mỗi repetition xáo thứ tự case. Truy vấn chạy trên kết nối đã mở, đồng hồ đơn điệu tính từ lúc gửi tới khi driver đọc hết kết quả, gồm truyền dữ liệu và đếm hàng tại client. Dùng lại kết nối giữa các lượt thành công và mở kết nối mới ngoài phép đo sau lỗi. Timeout phía server có thể được phát hiện muộn hơn thời hạn cấu hình. Các lượt đo dùng cache của phiên đã warm-up.
+Mặc định mỗi case chạy 5 warm-up và 15 lượt đo. Để smoke test nhanh, thêm `--warmup 1 --repetitions 3` vào cả hai lệnh benchmark. Đặt `--seed 42 --timeout-ms 120000` để đổi hạt giống xáo trộn hoặc timeout phía DBMS. Mỗi repetition xáo thứ tự case. Truy vấn chạy trên kết nối đã mở, đồng hồ đơn điệu tính từ lúc gửi tới khi driver đọc hết kết quả, gồm truyền dữ liệu và đếm hàng tại client. Dùng lại kết nối giữa các lượt thành công và mở kết nối mới ngoài phép đo sau lỗi. Timeout phía server có thể được phát hiện muộn hơn thời hạn cấu hình. Các lượt đo dùng cache của phiên đã warm-up.
 
-**Case và ngữ nghĩa.** Sửa cases.json trước verify. Chọn t0, t1 theo giờ nguồn, t0 bao gồm và t1 loại trừ. Q1 lọc amount_paid > threshold theo payment_currency. Nhập ngưỡng bằng đơn vị tiền gốc, ví dụ 1000 hoặc 1000.25 cho US Dollar. CSV đầu ra giữ nguyên cách viết amount_paid và amount_received. PostgreSQL dùng double precision và Neo4j dùng double nên cả hai so sánh theo cùng độ chính xác dấu phẩy động 64 bit. Các giá trị thập phân cực gần nhau có thể được lưu thành cùng một số. Với dữ liệu đã nạp theo schema cũ, chạy lại prepare vào thư mục mới và import bằng project Compose cùng EXPERIMENT_ID mới. Q2 dùng seed là cặp chuỗi [bank_id, account_id] từ accounts.csv, runner tra khóa trong DBMS đang đo. Dùng cùng seed, cửa sổ và thay k trong các case trace. Q2 trả tập tài khoản khác seed đến được theo ít nhất một đường có hướng không lặp nút dài từ 1 đến k cạnh; không trả từng đường đi. Q3 lấy ba tài khoản phân biệt, bắt đầu ở khóa nhỏ nhất, giữ chiều ngược và từng tổ hợp cạnh. Q2/Q3 cho phép timestamp theo mọi thứ tự trong cửa sổ. Nhãn is_laundering chỉ dùng đối soát.
+**Case và ngữ nghĩa.** Sửa cases.json trước verify. Chọn t0, t1 theo giờ nguồn, t0 bao gồm và t1 loại trừ. Q1 lọc amount_paid > threshold theo payment_currency. Nhập ngưỡng bằng đơn vị tiền gốc, ví dụ 1000 hoặc 1000.25 cho US Dollar. CSV đầu ra giữ nguyên cách viết amount_paid và amount_received. PostgreSQL dùng double precision và Neo4j dùng double nên cả hai so sánh theo cùng độ chính xác dấu phẩy động 64 bit. Các giá trị thập phân cực gần nhau có thể được lưu thành cùng một số. Với dữ liệu đã nạp theo schema cũ, chạy lại prepare vào thư mục mới và import bằng project Compose cùng EXPERIMENT_ID mới. Q2 dùng seed là cặp chuỗi [bank_id, account_id] từ accounts.csv, runner tra khóa trong DBMS đang đo. Dùng cùng seed, cửa sổ và thay k trong các case Q2. Q2 trả tập tài khoản khác seed đến được theo ít nhất một đường có hướng không lặp nút dài từ 1 đến k cạnh; không trả từng đường đi. Q3 lấy ba tài khoản phân biệt, bắt đầu ở khóa nhỏ nhất, giữ chiều ngược và từng tổ hợp cạnh. Q2/Q3 cho phép timestamp theo mọi thứ tự trong cửa sổ. Nhãn is_laundering chỉ dùng đối soát.
 
 ## 5. Đọc kết quả
 
@@ -212,7 +212,10 @@ Chế độ này chỉ hoàn tất hậu kiểm và ghi biên nhận, không CRE
 
 Q1 giữ nguyên các bộ lọc và ID giao dịch đầu ra. PostgreSQL dùng index `(currency, ts, amount_paid) INCLUDE (txn_id)`. Neo4j dùng range index trên cùng ba thuộc tính; điều kiện ngưỡng tiền có thể vẫn là Filter sau index seek. Không thêm LIMIT, lấy mẫu hoặc đổi sang COUNT trong truy vấn được đo.
 
-Q2 chỉ cần tập tài khoản đích. Mọi đường đi có vòng lặp đến một tài khoản khác seed đều rút được thành đường không lặp nút dài không hơn đường ban đầu; vì vậy tập tài khoản đến được trong tối đa k bước không đổi khi bỏ việc lưu từng đường. PostgreSQL dùng `UNION` trên `(dst, depth)` để loại các trạng thái trùng, thay vì `UNION ALL` kèm mảng path. Neo4j dùng `RETURN DISTINCT` trên nút đích, loại seed và để planner dùng BFS pruning. Các cạnh vẫn được lọc thời gian trong quá trình mở rộng. Tối ưu này dựa vào việc chỉ trả tập tài khoản và không yêu cầu timestamp tăng dần; không áp dụng nguyên xi nếu sau này cần trả từng đường, số đường hoặc điều kiện phụ thuộc lịch sử đường đi.
+Q2 trả tập tài khoản đến được trong tối đa k bước, mọi giao dịch nằm trong cửa sổ `[t0, t1)`
+và không yêu cầu thứ tự thời gian dọc đường đi. PostgreSQL dùng `UNION` trên `(dst, depth)`.
+Neo4j lọc `ts` trên từng cạnh và trả `DISTINCT` tài khoản đích, nên planner có thể dùng
+phép mở rộng BFS pruning. Việc quay về seed được loại khỏi kết quả.
 
 Q3 Cypher đặt điều kiện thời gian riêng cho từng cạnh, để planner lọc trước khi ghép các nhánh. Loader tạo thêm range index `TRANSFER(ts)` và index `Account(bank_id, account_id)` cho bước tra seed. PostgreSQL giữ các phép join theo cạnh, bổ sung partial covering index cho cạnh đầu có `src_key < dst_key`, index `(src_key, dst_key, ts)` cho cạnh đóng chu trình, và covering index `(src_key, ts)` cho bước mở rộng. Sau COPY và tạo index, `VACUUM (ANALYZE, PARALLEL 0)` cập nhật visibility map phục vụ index-only scan và tránh vượt shared memory mặc định của Docker. Q3 giữ nguyên mọi tổ hợp giao dịch song song và hai hướng chu trình; không dùng DISTINCT để làm mất kết quả.
 
@@ -240,9 +243,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3.ps1
 
 | Script | Case mặc định | Tham số trong `cases.json` | File kết quả |
 | --- | --- | --- | --- |
-| `Q1.ps1` | `filter` | US Dollar, amount_paid > 1000, ngày 01/09/2022 từ 00:00 đến trước 01:00 | `results/neo4j-powershell/Q1-time.txt` |
-| `Q2.ps1` | `trace-3` | seed `["3208", "8000F4580"]`, k = 3, từ 01/09/2022 00:00 đến trước 02/09/2022 00:00 | `results/neo4j-powershell/Q2-time.txt` |
-| `Q3.ps1` | `cycles-6h` | từ 01/09/2022 00:00 đến trước 06:00 | `results/neo4j-powershell/Q3-time.txt` |
+| `Q1.ps1` | `q1-1h` | US Dollar, amount_paid > 1000, ngày 01/09/2022 từ 00:00 đến trước 01:00 | `results/neo4j-powershell/Q1-time.txt` |
+| `Q2.ps1` | `q2-24h-k3` | seed `["3208", "8000F4580"]`, k = 3, từ 01/09/2022 00:00 đến trước 02/09/2022 00:00 | `results/neo4j-powershell/Q2-time.txt` |
+| `Q3.ps1` | `q3-1h` | từ 01/09/2022 00:00 đến trước 01:00 | `results/neo4j-powershell/Q3-time.txt` |
 
 Mỗi script chạy truy vấn đúng **một lần**, với **0 lượt warm-up**. Script đọc hết kết quả và lấy hai số thời gian do Neo4j báo qua `cypher-shell`: `Result_available_after_ms` và `Result_consumed_after_ms`. Trường **`Query_time_ms`** trong file `.txt` là tổng hai số này, đơn vị millisecond; không bao gồm khởi động Docker/CLI, thiết lập tham số hoặc tra khóa seed của Q2. Đây là số đo một lượt theo thống kê Neo4j, có phạm vi khác với latency end-to-end của `runner.py`.
 
@@ -251,8 +254,8 @@ File kết quả còn ghi case, tham số, số dòng trả về, thời điểm
 Có thể chọn case khác cùng loại truy vấn, đổi tên container hoặc đổi đường dẫn đầu ra:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q2.ps1 -CaseId trace-6
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3.ps1 -CaseId cycles-12h -OutputPath .\results\Q3-12h-time.txt
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q2.ps1 -CaseId q2-24h-k6
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3.ps1 -CaseId q3-12h -OutputPath .\results\Q3-12h-time.txt
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q1.ps1 -ContainerName ten-container-neo4j
 ```
 
@@ -272,9 +275,9 @@ Các script đọc truy vấn SQL hiện có trong `queries/` và dùng cùng ca
 
 | Script | Case mặc định | File kết quả |
 | --- | --- | --- |
-| `Q1-postgres.ps1` | `filter` | `results/postgres-powershell/Q1-time.txt` |
-| `Q2-postgres.ps1` | `trace-3` | `results/postgres-powershell/Q2-time.txt` |
-| `Q3-postgres.ps1` | `cycles-6h` | `results/postgres-powershell/Q3-time.txt` |
+| `Q1-postgres.ps1` | `q1-1h` | `results/postgres-powershell/Q1-time.txt` |
+| `Q2-postgres.ps1` | `q2-24h-k3` | `results/postgres-powershell/Q2-time.txt` |
+| `Q3-postgres.ps1` | `q3-1h` | `results/postgres-powershell/Q3-time.txt` |
 
 Mỗi script chạy truy vấn đúng **một lần**, với **0 lượt warm-up**, trong transaction `READ ONLY`. Trường **`Query_time_ms`** lấy từ `psql \timing`, bao gồm thực thi SELECT và nhận toàn bộ kết quả trong phiên `psql` đã mở; không bao gồm khởi động Docker/CLI, thiết lập transaction hoặc tra khóa seed Q2. Kết quả truy vấn được nhận đầy đủ rồi chuyển phần in dữ liệu vào `/dev/null` bên trong container; số dòng được ghi từ biến `ROW_COUNT` của `psql`. File `.txt` lưu case, tham số, số dòng, thời gian và trạng thái. Mỗi lần chạy ghi đè file tương ứng; lỗi được ghi thành `Status: error` để tránh nhầm với số đo cũ.
 
@@ -283,6 +286,34 @@ Mỗi script chạy truy vấn đúng **một lần**, với **0 lượt warm-up
 Có thể đổi case, container, file cases hoặc file đầu ra bằng các tham số giống script Neo4j, ví dụ:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q2-postgres.ps1 -CaseId trace-6
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3-postgres.ps1 -CaseId cycles-12h -OutputPath .\results\Q3-postgres-12h-time.txt
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q2-postgres.ps1 -CaseId q2-24h-k6
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Q3-postgres.ps1 -CaseId q3-12h -OutputPath .\results\Q3-postgres-12h-time.txt
 ```
+
+## Index cho Q3
+
+Với dữ liệu đã nạp và hai container hiện có đang chạy, kích hoạt môi trường
+Python rồi chạy:
+
+```bash
+python setup_q3_indexes.py --postgres
+```
+
+`setup_q3_indexes.py` tạo index `TRANSFER(ts)` cho Neo4j và, với `--postgres`,
+khôi phục ba index Q3 của PostgreSQL đã khai báo trong `postgres-index.sql`.
+Script lưu DDL, trạng thái trước/sau và thời gian chuẩn bị riêng trong `setup.json`.
+Đo Q3 bằng `runner.py` theo mục 4.
+
+## Bộ 22 case và index Q1–Q3
+
+`cases.json` chứa 22 case của báo cáo: 4 case Q1, 14 case Q2 và 4 case Q3. Q2 dùng seed
+`["3208", "8000F4580"]`, `max_k` là 12. Đo bằng `runner.py` theo mục 4.
+
+```bash
+python setup_q123_indexes.py
+```
+
+Chạy trên dữ liệu đã nạp và hai service đang mở. Script chuẩn bị index Q1–Q3,
+`VACUUM ANALYZE` PostgreSQL và chờ index Neo4j online; DDL, số bản ghi trước/sau
+và chi phí chuẩn bị được lưu riêng, không tính vào latency truy vấn.
+Neo4j nhận tối đa 50.000 bản ghi mỗi đợt; có thể đổi bằng biến môi trường `NEO4J_FETCH_SIZE`.
