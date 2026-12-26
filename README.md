@@ -24,7 +24,7 @@ Pipeline nạp cùng một tập giao dịch vào PostgreSQL 16.8 và Neo4j Comm
 
 | Tài liệu           | Liên kết                                                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Báo cáo (PDF)      | https://drive.google.com/file/d/1H8lBBhASxtoGuTzcwTpzpcFDOQNw_h0a/view?usp=drive_link                                                      |
+| Báo cáo (PDF)      | https://drive.google.com/file/d/122Bd9tlLN-tYBYhFF0Wo7ZcZu2ePEI9u/view?usp=sharing                                                      |
 | Slide thuyết trình | https://docs.google.com/presentation/d/1ZUX050SeB2oOvsWFUy2xUVDkFwNEihgw/edit?usp=drive_link&ouid=105983348383165261002&rtpof=true&sd=true |
 
 ## Cấu trúc thư mục
