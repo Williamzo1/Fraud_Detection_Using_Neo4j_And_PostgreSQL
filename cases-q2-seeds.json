@@ -1,0 +1,659 @@
+{
+  "max_k": 12,
+  "selection": {
+    "random_seed": 42,
+    "high_min_degree": 8
+  },
+  "seeds": [
+    {
+      "seed_id": "low1",
+      "group": "low",
+      "acc_key": 20396,
+      "bank_id": "37265",
+      "account_id": "80C9098D0",
+      "original": false,
+      "degree_48h": 1,
+      "transfers_total": 2,
+      "expected_rows": {
+        "3": 4,
+        "12": 5
+      }
+    },
+    {
+      "seed_id": "low2",
+      "group": "low",
+      "acc_key": 91544,
+      "bank_id": "12",
+      "account_id": "804B96ED0",
+      "original": false,
+      "degree_48h": 1,
+      "transfers_total": 14,
+      "expected_rows": {
+        "3": 1,
+        "12": 1
+      }
+    },
+    {
+      "seed_id": "low3",
+      "group": "low",
+      "acc_key": 184225,
+      "bank_id": "25075",
+      "account_id": "80CEA2C00",
+      "original": false,
+      "degree_48h": 1,
+      "transfers_total": 22,
+      "expected_rows": {
+        "3": 6,
+        "12": 8
+      }
+    },
+    {
+      "seed_id": "low4",
+      "group": "low",
+      "acc_key": 202118,
+      "bank_id": "349224",
+      "account_id": "812390FD0",
+      "original": false,
+      "degree_48h": 1,
+      "transfers_total": 2,
+      "expected_rows": {
+        "3": 2,
+        "12": 2
+      }
+    },
+    {
+      "seed_id": "low5",
+      "group": "low",
+      "acc_key": 227220,
+      "bank_id": "322403",
+      "account_id": "80876CFF0",
+      "original": false,
+      "degree_48h": 1,
+      "transfers_total": 2,
+      "expected_rows": {
+        "3": 1,
+        "12": 1
+      }
+    },
+    {
+      "seed_id": "mid1",
+      "group": "mid",
+      "acc_key": 79644,
+      "bank_id": "11157",
+      "account_id": "809F4F010",
+      "original": false,
+      "degree_48h": 2,
+      "transfers_total": 33,
+      "expected_rows": {
+        "3": 2,
+        "12": 2
+      }
+    },
+    {
+      "seed_id": "mid2",
+      "group": "mid",
+      "acc_key": 93870,
+      "bank_id": "33245",
+      "account_id": "811699CB0",
+      "original": false,
+      "degree_48h": 2,
+      "transfers_total": 18,
+      "expected_rows": {
+        "3": 3,
+        "12": 3
+      }
+    },
+    {
+      "seed_id": "mid3",
+      "group": "mid",
+      "acc_key": 128383,
+      "bank_id": "135034",
+      "account_id": "80CFE4610",
+      "original": false,
+      "degree_48h": 2,
+      "transfers_total": 25,
+      "expected_rows": {
+        "3": 3,
+        "12": 3
+      }
+    },
+    {
+      "seed_id": "mid4",
+      "group": "mid",
+      "acc_key": 504166,
+      "bank_id": "11157",
+      "account_id": "80ED20C70",
+      "original": false,
+      "degree_48h": 2,
+      "transfers_total": 40,
+      "expected_rows": {
+        "3": 4,
+        "12": 4
+      }
+    },
+    {
+      "seed_id": "mid5",
+      "group": "mid",
+      "acc_key": 389430,
+      "bank_id": "221868",
+      "account_id": "80DE756F0",
+      "original": false,
+      "degree_48h": 3,
+      "transfers_total": 81,
+      "expected_rows": {
+        "3": 3,
+        "12": 3
+      }
+    },
+    {
+      "seed_id": "high1",
+      "group": "high",
+      "acc_key": 53513,
+      "bank_id": "1674",
+      "account_id": "8015B9650",
+      "original": false,
+      "degree_48h": 8,
+      "transfers_total": 43,
+      "expected_rows": {
+        "3": 53,
+        "12": 153
+      }
+    },
+    {
+      "seed_id": "high2",
+      "group": "high",
+      "acc_key": 18316,
+      "bank_id": "1601",
+      "account_id": "8003B68B0",
+      "original": false,
+      "degree_48h": 9,
+      "transfers_total": 128,
+      "expected_rows": {
+        "3": 39,
+        "12": 127
+      }
+    },
+    {
+      "seed_id": "high3",
+      "group": "high",
+      "acc_key": 122004,
+      "bank_id": "7",
+      "account_id": "80499E2B0",
+      "original": false,
+      "degree_48h": 9,
+      "transfers_total": 93,
+      "expected_rows": {
+        "3": 91,
+        "12": 347
+      }
+    },
+    {
+      "seed_id": "high4",
+      "group": "high",
+      "acc_key": 128729,
+      "bank_id": "210431",
+      "account_id": "8051303E0",
+      "original": false,
+      "degree_48h": 9,
+      "transfers_total": 93,
+      "expected_rows": {
+        "3": 24,
+        "12": 28
+      }
+    },
+    {
+      "seed_id": "high5",
+      "group": "high",
+      "acc_key": 16723,
+      "bank_id": "12004",
+      "account_id": "800C733C0",
+      "original": false,
+      "degree_48h": 10,
+      "transfers_total": 92,
+      "expected_rows": {
+        "3": 26,
+        "12": 26
+      }
+    },
+    {
+      "seed_id": "hub1",
+      "group": "hub",
+      "acc_key": 172075,
+      "bank_id": "70",
+      "account_id": "100428660",
+      "original": true,
+      "degree_48h": 14230,
+      "transfers_total": 168672,
+      "expected_rows": {
+        "3": 46952,
+        "12": 105351
+      }
+    },
+    {
+      "seed_id": "hub2",
+      "group": "hub",
+      "acc_key": 172134,
+      "bank_id": "70",
+      "account_id": "1004286A8",
+      "original": false,
+      "degree_48h": 8846,
+      "transfers_total": 103018,
+      "expected_rows": {
+        "3": 28011,
+        "12": 57572
+      }
+    },
+    {
+      "seed_id": "hub3",
+      "group": "hub",
+      "acc_key": 173338,
+      "bank_id": "70",
+      "account_id": "100428978",
+      "original": false,
+      "degree_48h": 1776,
+      "transfers_total": 20497,
+      "expected_rows": {
+        "3": 5475,
+        "12": 8164
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "q2-low1-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "37265",
+        "80C9098D0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-low1-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "37265",
+        "80C9098D0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-low2-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "12",
+        "804B96ED0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-low2-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "12",
+        "804B96ED0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-low3-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "25075",
+        "80CEA2C00"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-low3-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "25075",
+        "80CEA2C00"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-low4-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "349224",
+        "812390FD0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-low4-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "349224",
+        "812390FD0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-low5-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "322403",
+        "80876CFF0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-low5-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "322403",
+        "80876CFF0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-mid1-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "11157",
+        "809F4F010"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-mid1-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "11157",
+        "809F4F010"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-mid2-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "33245",
+        "811699CB0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-mid2-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "33245",
+        "811699CB0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-mid3-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "135034",
+        "80CFE4610"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-mid3-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "135034",
+        "80CFE4610"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-mid4-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "11157",
+        "80ED20C70"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-mid4-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "11157",
+        "80ED20C70"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-mid5-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "221868",
+        "80DE756F0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-mid5-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "221868",
+        "80DE756F0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-high1-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "1674",
+        "8015B9650"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-high1-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "1674",
+        "8015B9650"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-high2-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "1601",
+        "8003B68B0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-high2-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "1601",
+        "8003B68B0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-high3-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "7",
+        "80499E2B0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-high3-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "7",
+        "80499E2B0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-high4-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "210431",
+        "8051303E0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-high4-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "210431",
+        "8051303E0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-high5-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "12004",
+        "800C733C0"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-high5-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "12004",
+        "800C733C0"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-hub1-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "70",
+        "100428660"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-hub1-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "70",
+        "100428660"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-hub2-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "70",
+        "1004286A8"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-hub2-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "70",
+        "1004286A8"
+      ],
+      "k": 12
+    },
+    {
+      "case_id": "q2-hub3-48h-k3",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "70",
+        "100428978"
+      ],
+      "k": 3
+    },
+    {
+      "case_id": "q2-hub3-48h-k12",
+      "query_id": "Q2",
+      "t0": "2022-09-01T00:00:00",
+      "t1": "2022-09-03T00:00:00",
+      "seed": [
+        "70",
+        "100428978"
+      ],
+      "k": 12
+    }
+  ]
+}
